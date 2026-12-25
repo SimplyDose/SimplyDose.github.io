@@ -15,10 +15,11 @@
   h1 { font-size: 40px; line-height: 1.1; font-weight: 600; letter-spacing: -0.02em; margin: 0 0 12px; text-wrap: balance; }
   h2 { font-size: 22px; line-height: 1.3; font-weight: 650; letter-spacing: -0.01em; margin: 48px 0 10px; scroll-margin-top: 24px; text-wrap: balance; }
   h3 { font-size: 18px; line-height: 1.4; font-weight: 600; margin: 28px 0 8px; }
+  h4 { font-size: 16px; line-height: 1.4; font-weight: 600; margin: 24px 0 8px; }
   p, ul { color: var(--text); }
   p { margin: 12px 0; }
   p, li, td, th { text-wrap: pretty; }
-  h1, h3 { text-wrap: balance; }
+  h1, h3, h4 { text-wrap: balance; }
   ul { padding-left: 24px; }
   li { margin: 6px 0; }
   a { color: var(--ink); text-decoration: underline; text-underline-offset: 2px; }
@@ -58,7 +59,7 @@
 <div class="back"><a href="/">&larr; SimplyDose</a></div>
 
 <h1>SimplyDose Privacy Policy</h1>
-<p class="subtitle"><strong>Effective Date:</strong> September 17, 2026 &nbsp;|&nbsp; <strong>Last Updated:</strong> September 17, 2026</p>
+<p class="subtitle"><strong>Effective Date:</strong> December 24, 2026 &nbsp;|&nbsp; <strong>Last Updated:</strong> December 24, 2026</p>
 <nav class="toc" aria-labelledby="toc-title">
 <p class="toc__title" id="toc-title">Contents</p>
 <ul>
@@ -108,14 +109,24 @@
 <li>GLP-1 dose records, including date, time, amount, medication, injection site, pain level, and notes</li>
 <li>Side effects, symptom severity, wellness check-ins, and free-text notes</li>
 <li>Weight records, goals, appointments, supplies, and reminder preferences</li>
-<li>Body weight imported from Apple Health when you request that feature and then save the imported value</li>
+<li>Body weights you choose to save or import from Apple Health, including the date and whether the weight came from Apple Health</li>
+<li>Your treatment history, including pauses and restarts, your steady weight range and any compounded medication strength you enter</li>
+<li>Your protein goal, daily protein and strength training check-ins, and any wins you write down</li>
 </ul>
 <p>These records are associated with your account and stored in Supabase so SimplyDose can provide the tracking, history, reminder, and summary features you request.</p>
 <p>SimplyDose also stores limited information locally on your device, including preferences, consent and onboarding state, cached insights, widget snapshots derived from your records, and Visit Summary PDFs you generate. Generated Visit Summary PDFs remain on the device until you delete them, they are removed under the app's retention limit, or you sign out, clear tracking history, or delete the account. When you choose to share a summary or image through iOS, the recipient or service you select receives that file under its own privacy practices.</p>
 
+<h4>Progress photos</h4>
+<p>If you take or select a progress photo, SimplyDose stores its copy, the date you choose and the pose on your device. SimplyDose does not upload these photos to your account. They are excluded from device backups unless you turn on the backup option in Photo settings. If you turn it on, copies may be included in your device backups. Removing a photo from SimplyDose does not remove the original from your photo library or copies already in backups.</p>
+<p>On a device with a passcode, SimplyDose locks your progress photos by default. You can turn the lock off in Photo settings. When the lock is on, your device checks your identity using Face ID, Touch ID or your passcode, as available. SimplyDose receives the result of the check and does not receive your face or fingerprint data. When you clear tracking history or delete your account, SimplyDose also tries to remove that account’s progress photos on this device. If removal fails, the app lets you know.</p>
+
+<h4>Lock Screen and widgets</h4>
+<p>Widgets and Live Activities can show information from your records, including your dose countdown and scheduled time. Someone who can see your screen may see these details. You can remove widgets and manage Lock Screen visibility in your device settings.</p>
+
 <h3>Apple Health Weight Import</h3>
 <p>Apple Health access is optional and limited to read access for body weight. SimplyDose does not request write access to Apple Health.</p>
-<p>SimplyDose reads the latest available body-weight sample when you choose Sync from Apple Health. When you first enable Apple Health sync, the app may also check whether a sample is available so it can explain if access is denied or no sample exists; that check does not save the value. A weight is sent to your SimplyDose account in Supabase only if you save the prefilled progress entry.</p>
+<p>In versions that offer Sync from Apple Health for a single entry, when you choose that option, SimplyDose reads the latest available body weight. It may check whether a sample is available when you first enable access. For a single entry, SimplyDose sends the weight to your account in Supabase only when you save that entry.</p>
+<p>When you preview a weight history import, SimplyDose may read all available body-weight samples on your device to prepare your options. You can choose to import weights since your treatment began or for all available dates. When you tap Import, SimplyDose sends up to one weight per day and its date for the selected range to your account in Supabase. You can remove imported history in SimplyDose without changing Apple Health.</p>
 <p><strong>SimplyDose does not use Apple Health-derived weight for advertising, marketing, or analytics.</strong> The weight value is used only to provide the tracking functionality you requested. We do not send the weight value to PostHog or RevenueCat. If analytics is enabled, a fixed product event can indicate that the Apple Health import action succeeded, but that event does not include the weight value or sample date.</p>
 <p>You can change SimplyDose's Apple Health access in iOS Settings under Privacy &amp; Security &gt; Health. Removing Apple Health access stops future reads. It does not delete weight records you previously chose to save to your SimplyDose account.</p>
 
@@ -124,6 +135,7 @@
 <p>SimplyDose does not send health-entry values or free-text health notes to RevenueCat.</p>
 
 <h3>Product Analytics</h3>
+<p>SimplyDose 1.9 for iOS does not send product analytics to PostHog, even if you previously enabled sharing. The following description applies to versions that support product analytics.</p>
 <p>Analytics is off by default. After accepting the Terms and Privacy Policy, you can choose whether to enable it. When analytics is enabled, SimplyDose uses PostHog to understand product use, diagnose categorized errors, and improve app features. PostHog assigns an SDK-generated pseudonymous identifier to these events and does not receive your SimplyDose account ID.</p>
 <p>SimplyDose-authored analytics events include fixed facts such as a screen opening, an onboarding step completing, a purchase flow result, a categorized error, or a record action succeeding. Some events can reveal that a health-related feature was used, such as saving a weight record or successfully importing a weight from Apple Health. The events do not include the weight, dose, medication, symptom, side-effect, note, email-address, or name values entered by the user.</p>
 <p>When analytics is enabled, the PostHog SDK also processes product and technical context, including app lifecycle, app version, operating system, device model or type, a pseudonymous device-level identifier, and network information used to deliver the event. SimplyDose disables PostHog person profiles, surveys, rage clicks, session replay, automatic element interaction capture, and feature-flag preloading. SimplyDose does not use the pseudonymous identifier for advertising or tracking across other companies' apps or websites. PostHog may derive general geographic information from network data according to the active PostHog project configuration.</p>
