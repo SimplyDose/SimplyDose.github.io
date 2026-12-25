@@ -8,9 +8,8 @@
 <link rel="icon" href="/favicon.ico" sizes="32x32"/>
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"/>
 <link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
-<link rel="preconnect" href="https://fonts.googleapis.com"/>
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600&display=swap" rel="stylesheet"/>
+<link rel="preload" as="font" type="font/woff2" href="/assets/host-grotesk-latin.woff2" crossorigin/>
+<style>@font-face{font-family:"Host Grotesk";font-weight:300 800;font-display:swap;src:url(/assets/host-grotesk-latin.woff2) format("woff2");}</style>
 <style>
   /* Same tokens as the homepage. Paths are absolute because GitHub Pages serves this at any missing URL. */
   :root{--font-display:"Host Grotesk",-apple-system,"Helvetica Neue",Arial,sans-serif;--font-body:var(--font-display);--ground:#FAFAF8;--ink:#111213;--muted:color-mix(in srgb,var(--ink) 66%,var(--ground));--hair:color-mix(in srgb,var(--ink) 10%,transparent);}
